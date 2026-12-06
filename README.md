@@ -11,31 +11,108 @@ See [FINAL_AUDIT.md](docs/FINAL_AUDIT.md) for evidence and blockers.
 
 ## How to run
 
-Prerequisites: Python **3.11** with pip/venv, GNU Make, a shell and internet for
-package installation; Git is needed to clone. No service, database, GPU or Docker
-is required. Install Python 3.11 and GNU Make before these commands and put them
-on PATH. `python --version` must report 3.11.x. Verification used Python 3.11.18
-and GNU Make 4.4.1 on Windows. The artifact was originally trained on Python
-3.13.1 with the same pinned packages and subsequently loaded on Python 3.11.
+Prerequisites: Python **3.11** with pip/venv, Git to clone, and internet for
+package installation. No service, database, GPU or Docker is required. Python
+itself is not installed by this repository: install Python 3.11 using the
+[official Python installer](https://www.python.org/downloads/windows/) on Windows
+if `py -3.11 --version` cannot find it. Use the commands for your operating system.
+The original artifact was trained on Python 3.13.1 with the pinned packages;
+setup and full inference were subsequently verified with Python 3.11.18.
 
-Clone the repository, then follow these commands:
+### Windows PowerShell (GNU Make not required)
 
-```sh
+```powershell
 git clone https://github.com/acesmile123/Anomaly_Detection.git geocomply-stream
 cd geocomply-stream
-python --version
+py -3.11 --version
+py -3.11 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe -m pip check
+.venv/Scripts/python.exe -m src.stream
+```
+
+If you already cloned the repo, start at `py -3.11 --version` from its root.
+No activation or execution-policy changes are needed. These Python commands
+perform the same environment setup and inference as the Makefile targets.
+
+To use the Makefile on Windows without a system Make installation, install its
+binary locally (optional tooling, separate from runtime dependencies):
+
+```powershell
+.venv/Scripts/python.exe -m pip install --target .tools/make gnumake==4.4.1
+.tools/make/bin/make.exe --version
+.tools/make/bin/make.exe check
+.tools/make/bin/make.exe run
+```
+
+If Make is already on PATH, `make run` is equivalent. Cloning a Makefile does
+not install GNU Make. The `.tools` folder is generated locally and ignored by Git.
+
+### Linux Ubuntu/Debian
+
+GNU Make is not guaranteed to be preinstalled. Install the small prerequisite
+set below (requires sudo). Other Linux distributions need equivalent packages
+from their package manager; do not use apt commands on non-Debian distributions.
+
+```sh
+sudo apt update
+sudo apt install -y make git curl ca-certificates
 make --version
-make setup PYTHON=python
+
+git clone https://github.com/acesmile123/Anomaly_Detection.git geocomply-stream
+cd geocomply-stream
+```
+
+If Python 3.11 with pip/venv is already available, use:
+
+```sh
+python3.11 --version
+make setup PYTHON=python3.11
 make check
 make run
 ```
 
-The commands also work in PowerShell if `python` resolves to 3.11. If Windows uses
-the Python launcher instead, use `make setup PYTHON="py -3.11"`. On Linux/macOS,
-use `make setup PYTHON=python3.11` if that is the interpreter name. All commands
-run from the project root. No environment activation is necessary. Use a fresh
-virtualenv; do not reuse one created with another Python version. To retain an
-existing environment, pass `VENV=.venv311` to setup, check, run, test and train.
+If Python 3.11 is absent, use the alternative below **instead of** the setup
+block above. Ubuntu releases ship different default Python versions; installing
+only `python3` does not guarantee 3.11. This pinned uv bootstrap downloads a
+separate Python runtime without replacing Ubuntu's system Python:
+
+```sh
+curl -LsSf https://astral.sh/uv/0.13.13/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+uv python install 3.11
+make setup PYTHON="$(uv python find 3.11)"
+make check
+make run
+```
+
+uv is only an optional bootstrap tool, not an application runtime dependency.
+Its Python distribution comes from python-build-standalone. References:
+[uv installation](https://docs.astral.sh/uv/getting-started/installation/) and
+[managed Python](https://docs.astral.sh/uv/guides/install-python/).
+
+### WSL2 Ubuntu
+
+Open the **Ubuntu terminal inside WSL**, not Windows PowerShell, then run the
+Ubuntu/Debian instructions above unchanged. WSL Ubuntu has its own packages;
+a Windows Make/Python installation does not provision the Linux environment.
+For example, clone inside your Linux home directory:
+
+```sh
+cd ~
+# Continue with sudo apt update and the Ubuntu steps above.
+```
+
+Create a fresh `.venv` inside WSL. Never reuse a Windows `.venv` there: Linux
+uses `.venv/bin/python`, while Windows uses `.venv/Scripts/python.exe`. The
+Makefile selects these paths for the host platform automatically. Once setup
+is complete, both Linux Ubuntu and WSL2 Ubuntu run inference with **`make run`**.
+
+All commands run from the project root after cloning. No activation is required.
+Use a fresh virtualenv rather than one created with another Python version. To
+retain an existing environment, pass `VENV=.venv311` on setup/check/run/test/train.
+Windows execution has been exercised; Linux and WSL2 instructions have not been
+executed in this workspace and are not claimed as verified runs.
 
 Setup creates `.venv` and installs exact pins from requirements.txt. Check prints
 `No broken requirements found` and `Dependency imports OK`. Run loads the supplied
