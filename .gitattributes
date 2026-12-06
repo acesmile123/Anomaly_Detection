@@ -1,0 +1,4 @@
+# Portable source text; keep dataset/artifact fingerprints unchanged.
+* text=auto eol=lf
+*.csv -text
+*.joblib -text

@@ -1,0 +1,24 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+# Generated results; supplied data and trained artifacts stay trackable.
+outputs/*
+!outputs/.gitkeep
+
+# Local bootstrap tools and alternative verification environments
+.tools/
+.venv*/
