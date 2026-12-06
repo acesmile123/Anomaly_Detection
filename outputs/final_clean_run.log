@@ -1,0 +1,71 @@
+COMMAND python --version
+Python 3.11.18
+COMMAND make --version
+GNU Make 4.4.1
+Built for Windows32
+Copyright (C) 1988-2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+COMMAND make setup PYTHON=python
+python -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 11) else 'Python 3.11 is required')"
+python -m venv ".venv"
+".venv/Scripts/python.exe" -m pip install -r requirements.txt
+Collecting numpy==2.1.3 (from -r requirements.txt (line 2))
+  Using cached numpy-2.1.3-cp311-cp311-win_amd64.whl.metadata (60 kB)
+Collecting pandas==2.2.3 (from -r requirements.txt (line 3))
+  Using cached pandas-2.2.3-cp311-cp311-win_amd64.whl.metadata (19 kB)
+Collecting scikit-learn==1.5.2 (from -r requirements.txt (line 4))
+  Using cached scikit_learn-1.5.2-cp311-cp311-win_amd64.whl.metadata (13 kB)
+Collecting joblib==1.4.2 (from -r requirements.txt (line 5))
+  Using cached joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting pytest==8.3.4 (from -r requirements.txt (line 6))
+  Using cached pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+Collecting scipy==1.14.1 (from -r requirements.txt (line 8))
+  Using cached scipy-1.14.1-cp311-cp311-win_amd64.whl.metadata (60 kB)
+Collecting threadpoolctl==3.5.0 (from -r requirements.txt (line 9))
+  Using cached threadpoolctl-3.5.0-py3-none-any.whl.metadata (13 kB)
+Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 10))
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting pytz==2024.2 (from -r requirements.txt (line 11))
+  Using cached pytz-2024.2-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata==2024.2 (from -r requirements.txt (line 12))
+  Using cached tzdata-2024.2-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting six==1.17.0 (from -r requirements.txt (line 13))
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting iniconfig==2.0.0 (from -r requirements.txt (line 14))
+  Using cached iniconfig-2.0.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting packaging==24.2 (from -r requirements.txt (line 15))
+  Using cached packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting pluggy==1.5.0 (from -r requirements.txt (line 16))
+  Using cached pluggy-1.5.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting colorama==0.4.6 (from -r requirements.txt (line 17))
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Using cached numpy-2.1.3-cp311-cp311-win_amd64.whl (12.9 MB)
+Using cached pandas-2.2.3-cp311-cp311-win_amd64.whl (11.6 MB)
+Using cached scikit_learn-1.5.2-cp311-cp311-win_amd64.whl (11.0 MB)
+Using cached joblib-1.4.2-py3-none-any.whl (301 kB)
+Using cached pytest-8.3.4-py3-none-any.whl (343 kB)
+Using cached pluggy-1.5.0-py3-none-any.whl (20 kB)
+Using cached scipy-1.14.1-cp311-cp311-win_amd64.whl (44.8 MB)
+Using cached threadpoolctl-3.5.0-py3-none-any.whl (18 kB)
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Using cached pytz-2024.2-py2.py3-none-any.whl (508 kB)
+Using cached tzdata-2024.2-py2.py3-none-any.whl (346 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached iniconfig-2.0.0-py3-none-any.whl (5.9 kB)
+Using cached packaging-24.2-py3-none-any.whl (65 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Installing collected packages: pytz, tzdata, threadpoolctl, six, pluggy, packaging, numpy, joblib, iniconfig, colorama, scipy, python-dateutil, pytest, scikit-learn, pandas
+
+Successfully installed colorama-0.4.6 iniconfig-2.0.0 joblib-1.4.2 numpy-2.1.3 packaging-24.2 pandas-2.2.3 pluggy-1.5.0 pytest-8.3.4 python-dateutil-2.9.0.post0 pytz-2024.2 scikit-learn-1.5.2 scipy-1.14.1 six-1.17.0 threadpoolctl-3.5.0 tzdata-2024.2
+COMMAND make check
+".venv/Scripts/python.exe" -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 11) else 'Python 3.11 is required')"
+".venv/Scripts/python.exe" -m pip check
+No broken requirements found.
+".venv/Scripts/python.exe" -c "import numpy, pandas, sklearn, joblib, pytest; print('Dependency imports OK')"
+Dependency imports OK
+COMMAND make run
+".venv/Scripts/python.exe" -m src.stream
+{"backpressure_waits": 3, "complete": true, "elapsed_seconds": 44.51500000001397, "event": "stream_summary", "failed": 0, "failed_index_range": null, "fallback_scored": 500, "fatal_errors": [], "quarantined": 0, "queue_high_water": 256, "queue_size": 256, "rate": 0, "received": 4430, "recovery_events": 516, "scored": 4430, "unread_input": "none"}
+{"backpressure_waits": 3, "complete": true, "elapsed_seconds": 44.51500000001397, "event": "stream_summary", "failed": 0, "failed_index_range": null, "fallback_scored": 500, "fatal_errors": [], "quarantined": 0, "queue_high_water": 256, "queue_size": 256, "rate": 0, "received": 4430, "recovery_events": 516, "scored": 4430, "unread_input": "none"}

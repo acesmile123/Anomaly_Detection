@@ -1,0 +1,18 @@
+{
+  "backpressure_waits": 0,
+  "complete": true,
+  "elapsed_seconds": 15.128440900007263,
+  "event": "stream_summary",
+  "failed": 0,
+  "failed_index_range": null,
+  "fallback_scored": 500,
+  "fatal_errors": [],
+  "quarantined": 0,
+  "queue_high_water": 256,
+  "queue_size": 256,
+  "rate": 0,
+  "received": 4430,
+  "recovery_events": 516,
+  "scored": 4430,
+  "unread_input": "none"
+}

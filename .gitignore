@@ -22,3 +22,16 @@ outputs/*
 # Local bootstrap tools and alternative verification environments
 .tools/
 .venv*/
+
+# Deliberately published reference outputs; verification environments stay ignored.
+!outputs/eda_audit.json
+!outputs/errors.jsonl
+!outputs/final_clean_run.json
+!outputs/final_clean_run.log
+!outputs/quarantine.jsonl
+!outputs/repro_validation.log
+!outputs/scored_sessions.csv
+!outputs/stream_summary.json
+!outputs/training_recoveries.jsonl
+!outputs/training_stdout.json
+!outputs/README.md

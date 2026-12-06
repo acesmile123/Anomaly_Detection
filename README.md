@@ -244,3 +244,11 @@ two full-suite failures. See the audit for the distinction.
 - [MODEL_REPORT.md](docs/MODEL_REPORT.md): evaluation results and uncertainty.
 - [TECHNICAL_SPEC.md](docs/TECHNICAL_SPEC.md): shared features, streaming architecture and failure contracts.
 - [FINAL_AUDIT.md](docs/FINAL_AUDIT.md): requirement checklist, verification history and remaining blockers.
+
+## Saved reference outputs
+
+[outputs/scored_sessions.csv](outputs/scored_sessions.csv) contains the saved
+4,430 scores for inspection without rerunning. Summary/recovery logs and actual
+verification evidence are also included; see [outputs/README.md](outputs/README.md).
+These samples do not replace reproducibility or resolve the known failed tests.
+Execution can overwrite reference outputs; use git diff to review rerun changes.

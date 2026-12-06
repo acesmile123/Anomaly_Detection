@@ -1,0 +1,371 @@
+<PROJECT_ROOT>\.tools\python\cpython-3.11.18-windows-x86_64-none\python.exe -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 11) else 'Python 3.11 is required')"
+<PROJECT_ROOT>\.tools\python\cpython-3.11.18-windows-x86_64-none\python.exe -m venv ".venv"
+".venv/Scripts/python.exe" -m pip install -r requirements.txt
+Collecting numpy==2.1.3 (from -r requirements.txt (line 2))
+  Downloading numpy-2.1.3-cp311-cp311-win_amd64.whl.metadata (60 kB)
+Collecting pandas==2.2.3 (from -r requirements.txt (line 3))
+  Downloading pandas-2.2.3-cp311-cp311-win_amd64.whl.metadata (19 kB)
+Collecting scikit-learn==1.5.2 (from -r requirements.txt (line 4))
+  Downloading scikit_learn-1.5.2-cp311-cp311-win_amd64.whl.metadata (13 kB)
+Collecting joblib==1.4.2 (from -r requirements.txt (line 5))
+  Using cached joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting pytest==8.3.4 (from -r requirements.txt (line 6))
+  Using cached pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+Collecting scipy==1.14.1 (from -r requirements.txt (line 8))
+  Downloading scipy-1.14.1-cp311-cp311-win_amd64.whl.metadata (60 kB)
+Collecting threadpoolctl==3.5.0 (from -r requirements.txt (line 9))
+  Using cached threadpoolctl-3.5.0-py3-none-any.whl.metadata (13 kB)
+Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 10))
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting pytz==2024.2 (from -r requirements.txt (line 11))
+  Using cached pytz-2024.2-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata==2024.2 (from -r requirements.txt (line 12))
+  Using cached tzdata-2024.2-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting six==1.17.0 (from -r requirements.txt (line 13))
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting iniconfig==2.0.0 (from -r requirements.txt (line 14))
+  Using cached iniconfig-2.0.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting packaging==24.2 (from -r requirements.txt (line 15))
+  Using cached packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting pluggy==1.5.0 (from -r requirements.txt (line 16))
+  Using cached pluggy-1.5.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting colorama==0.4.6 (from -r requirements.txt (line 17))
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Downloading numpy-2.1.3-cp311-cp311-win_amd64.whl (12.9 MB)
+   ---------------------------------------- 12.9/12.9 MB 32.2 MB/s  0:00:00
+Downloading pandas-2.2.3-cp311-cp311-win_amd64.whl (11.6 MB)
+   ---------------------------------------- 11.6/11.6 MB 29.0 MB/s  0:00:00
+Downloading scikit_learn-1.5.2-cp311-cp311-win_amd64.whl (11.0 MB)
+   ---------------------------------------- 11.0/11.0 MB 36.2 MB/s  0:00:00
+Using cached joblib-1.4.2-py3-none-any.whl (301 kB)
+Using cached pytest-8.3.4-py3-none-any.whl (343 kB)
+Using cached pluggy-1.5.0-py3-none-any.whl (20 kB)
+Downloading scipy-1.14.1-cp311-cp311-win_amd64.whl (44.8 MB)
+   ---------------------------------------- 44.8/44.8 MB 35.6 MB/s  0:00:01
+Using cached threadpoolctl-3.5.0-py3-none-any.whl (18 kB)
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Using cached pytz-2024.2-py2.py3-none-any.whl (508 kB)
+Using cached tzdata-2024.2-py2.py3-none-any.whl (346 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached iniconfig-2.0.0-py3-none-any.whl (5.9 kB)
+Using cached packaging-24.2-py3-none-any.whl (65 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Installing collected packages: pytz, tzdata, threadpoolctl, six, pluggy, packaging, numpy, joblib, iniconfig, colorama, scipy, python-dateutil, pytest, scikit-learn, pandas
+
+Successfully installed colorama-0.4.6 iniconfig-2.0.0 joblib-1.4.2 numpy-2.1.3 packaging-24.2 pandas-2.2.3 pluggy-1.5.0 pytest-8.3.4 python-dateutil-2.9.0.post0 pytz-2024.2 scikit-learn-1.5.2 scipy-1.14.1 six-1.17.0 threadpoolctl-3.5.0 tzdata-2024.2
+".venv/Scripts/python.exe" -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 11) else 'Python 3.11 is required')"
+".venv/Scripts/python.exe" -m pip check
+No broken requirements found.
+".venv/Scripts/python.exe" -c "import numpy, pandas, sklearn, joblib, pytest; print('Dependency imports OK')"
+Dependency imports OK
+<PROJECT_ROOT>\.tools\python\cpython-3.11.18-windows-x86_64-none\python.exe scripts/eda.py
+{"details": "outputs/eda_audit.json", "event": "audit_complete", "report": "docs/EDA_REPORT.md", "stream_rows": 4430, "train_rows": 15368}
+".venv/Scripts/python.exe" -m pytest -q tests
+.......................................................................F [ 88%]
+.......F.                                                                [100%]
+================================== FAILURES ===================================
+__________ test_invalid_prediction_is_fatal_and_cli_exit_is_nonzero ___________
+
+tmp_path = WindowsPath('<USER_HOME>/AppData/Local/Temp/pytest-of-acesmile/pytest-3/test_invalid_prediction_is_fat0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CAD065D850>
+
+    def test_invalid_prediction_is_fatal_and_cli_exit_is_nonzero(tmp_path, monkeypatch):
+        def invalid(*args):
+            raise ValueError("Model produced an invalid risk score")
+        monkeypatch.setattr(stream, "score_record", invalid)
+        result = run_fixture(tmp_path, [{}] * 3, queue_size=1)
+        assert not result["complete"] and result["failed"] >= 1
+>       process = subprocess.run([sys.executable, "-m", "src.stream", "--model", str(tmp_path / "absent"),
+                                  "--summary", str(tmp_path / "cli_summary.json")], capture_output=True, timeout=20)
+
+tests\test_stream.py:110:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\.tools\python\cpython-3.11.18-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+..\..\.tools\python\cpython-3.11.18-windows-x86_64-none\Lib\subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['<PROJECT_ROOT>\\outputs\\repro_check...>
+args = '<PROJECT_ROOT>\\outputs\\repro_checkout\\.venv\\Scripts\\python.exe -m src.stream --model <USER_HOME>\...Users\\acesmile\\AppData\\Local\\Temp\\pytest-of-acesmile\\pytest-3\\test_invalid_prediction_is_fat0\\cli_summary.json'
+executable = None, preexec_fn = None, close_fds = False, pass_fds = ()
+cwd = None, env = None
+startupinfo = <subprocess.STARTUPINFO object at 0x000001CAD0605910>
+creationflags = 0, shell = False, p2cread = Handle(564), p2cwrite = -1
+c2pread = 11, c2pwrite = Handle(4352), errread = 12, errwrite = Handle(3784)
+unused_restore_signals = True, unused_gid = None, unused_gids = None
+unused_uid = None, unused_umask = -1, unused_start_new_session = False
+unused_process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       unused_restore_signals,
+                       unused_gid, unused_gids, unused_uid,
+                       unused_umask,
+                       unused_start_new_session, unused_process_group):
+        """Execute program (MS Windows version)"""
+
+        assert not pass_fds, "pass_fds not supported on Windows."
+
+        if isinstance(args, str):
+            pass
+        elif isinstance(args, bytes):
+            if shell:
+                raise TypeError('bytes args is not allowed on Windows')
+            args = list2cmdline([args])
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = list2cmdline([args])
+        else:
+            args = list2cmdline(args)
+
+        if executable is not None:
+            executable = os.fsdecode(executable)
+
+        # Process startup details
+        if startupinfo is None:
+            startupinfo = STARTUPINFO()
+        else:
+            # bpo-34044: Copy STARTUPINFO since it is modified above,
+            # so the caller can reuse it multiple times.
+            startupinfo = startupinfo.copy()
+
+        use_std_handles = -1 not in (p2cread, c2pwrite, errwrite)
+        if use_std_handles:
+            startupinfo.dwFlags |= _winapi.STARTF_USESTDHANDLES
+            startupinfo.hStdInput = p2cread
+            startupinfo.hStdOutput = c2pwrite
+            startupinfo.hStdError = errwrite
+
+        attribute_list = startupinfo.lpAttributeList
+        have_handle_list = bool(attribute_list and
+                                "handle_list" in attribute_list and
+                                attribute_list["handle_list"])
+
+        # If we were given an handle_list or need to create one
+        if have_handle_list or (use_std_handles and close_fds):
+            if attribute_list is None:
+                attribute_list = startupinfo.lpAttributeList = {}
+            handle_list = attribute_list["handle_list"] = \
+                list(attribute_list.get("handle_list", []))
+
+            if use_std_handles:
+                handle_list += [int(p2cread), int(c2pwrite), int(errwrite)]
+
+            handle_list[:] = self._filter_handle_list(handle_list)
+
+            if handle_list:
+                if not close_fds:
+                    warnings.warn("startupinfo.lpAttributeList['handle_list'] "
+                                  "overriding close_fds", RuntimeWarning)
+
+                # When using the handle_list we always request to inherit
+                # handles but the only handles that will be inherited are
+                # the ones in the handle_list
+                close_fds = False
+
+        if shell:
+            startupinfo.dwFlags |= _winapi.STARTF_USESHOWWINDOW
+            startupinfo.wShowWindow = _winapi.SW_HIDE
+            if not executable:
+                # gh-101283: without a fully-qualified path, before Windows
+                # checks the system directories, it first looks in the
+                # application directory, and also the current directory if
+                # NeedCurrentDirectoryForExePathW(ExeName) is true, so try
+                # to avoid executing unqualified "cmd.exe".
+                comspec = os.environ.get('ComSpec')
+                if not comspec:
+                    system_root = os.environ.get('SystemRoot', '')
+                    comspec = os.path.join(system_root, 'System32', 'cmd.exe')
+                    if not os.path.isabs(comspec):
+                        raise FileNotFoundError('shell not found: neither %ComSpec% nor %SystemRoot% is set')
+                if os.path.isabs(comspec):
+                    executable = comspec
+            else:
+                comspec = executable
+
+            args = '{} /c "{}"'.format (comspec, args)
+
+        if cwd is not None:
+            cwd = os.fsdecode(cwd)
+
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+
+        # Start the process
+        try:
+>           hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                                     # no special security
+                                     None, None,
+                                     int(not close_fds),
+                                     creationflags,
+                                     env,
+                                     cwd,
+                                     startupinfo)
+E                                    PermissionError: [WinError 5] Access is denied
+
+..\..\.tools\python\cpython-3.11.18-windows-x86_64-none\Lib\subprocess.py:1538: PermissionError
+------------------------------ Captured log call ------------------------------
+ERROR    src.stream:stream.py:64 {"error_type": "ValueError", "event": "fatal", "message": "Model produced an invalid risk score", "record_index": 0, "session_id": "test_0", "stage": "worker_processing"}
+_____ test_delivered_artifact_scores_unseen_accounts_in_separate_process ______
+
+    def test_delivered_artifact_scores_unseen_accounts_in_separate_process():
+        artifact = Path("models/risk_pipeline.joblib")
+        assert artifact.is_file(), "Run python -m src.train to create the deliverable artifact"
+        command = '''
+    import json, joblib, numpy as np, pandas as pd
+    model=joblib.load('models/risk_pipeline.joblib')
+    data=pd.read_csv('data/sessions_train.csv',dtype=str,keep_default_na=False)
+    test_accounts=model.training_metadata_['splits']['test']['accounts']
+    train_accounts=model.training_metadata_['splits']['train']['accounts']
+    assert not set(test_accounts) & set(train_accounts)
+    sample=data[data.account_id.isin(test_accounts)].head(5).drop(columns='label')
+    assert len(sample)==5
+    scores=model.predict_proba(sample)[:,1]
+    assert np.isfinite(scores).all() and ((scores>=0)&(scores<=1)).all()
+    print(json.dumps({'rows':len(scores),'scores':scores.tolist()}))
+    '''
+>       process = subprocess.run([sys.executable, "-c", command], capture_output=True, text=True, check=True)
+
+tests\test_train.py:48:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\.tools\python\cpython-3.11.18-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+..\..\.tools\python\cpython-3.11.18-windows-x86_64-none\Lib\subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['<PROJECT_ROOT>\\outputs\\repro_check...>
+args = '<PROJECT_ROOT>\\outputs\\repro_checkout\\.venv\\Scripts\\python.exe -c "\nimport json, joblib, numpy as np, pa...es).all() and ((scores>=0)&(scores<=1)).all()\nprint(json.dumps({\'rows\':len(scores),\'scores\':scores.tolist()}))\n"'
+executable = None, preexec_fn = None, close_fds = False, pass_fds = ()
+cwd = None, env = None
+startupinfo = <subprocess.STARTUPINFO object at 0x000001CAD0620890>
+creationflags = 0, shell = False, p2cread = Handle(4248), p2cwrite = -1
+c2pread = 11, c2pwrite = Handle(4304), errread = 12, errwrite = Handle(4208)
+unused_restore_signals = True, unused_gid = None, unused_gids = None
+unused_uid = None, unused_umask = -1, unused_start_new_session = False
+unused_process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       unused_restore_signals,
+                       unused_gid, unused_gids, unused_uid,
+                       unused_umask,
+                       unused_start_new_session, unused_process_group):
+        """Execute program (MS Windows version)"""
+
+        assert not pass_fds, "pass_fds not supported on Windows."
+
+        if isinstance(args, str):
+            pass
+        elif isinstance(args, bytes):
+            if shell:
+                raise TypeError('bytes args is not allowed on Windows')
+            args = list2cmdline([args])
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = list2cmdline([args])
+        else:
+            args = list2cmdline(args)
+
+        if executable is not None:
+            executable = os.fsdecode(executable)
+
+        # Process startup details
+        if startupinfo is None:
+            startupinfo = STARTUPINFO()
+        else:
+            # bpo-34044: Copy STARTUPINFO since it is modified above,
+            # so the caller can reuse it multiple times.
+            startupinfo = startupinfo.copy()
+
+        use_std_handles = -1 not in (p2cread, c2pwrite, errwrite)
+        if use_std_handles:
+            startupinfo.dwFlags |= _winapi.STARTF_USESTDHANDLES
+            startupinfo.hStdInput = p2cread
+            startupinfo.hStdOutput = c2pwrite
+            startupinfo.hStdError = errwrite
+
+        attribute_list = startupinfo.lpAttributeList
+        have_handle_list = bool(attribute_list and
+                                "handle_list" in attribute_list and
+                                attribute_list["handle_list"])
+
+        # If we were given an handle_list or need to create one
+        if have_handle_list or (use_std_handles and close_fds):
+            if attribute_list is None:
+                attribute_list = startupinfo.lpAttributeList = {}
+            handle_list = attribute_list["handle_list"] = \
+                list(attribute_list.get("handle_list", []))
+
+            if use_std_handles:
+                handle_list += [int(p2cread), int(c2pwrite), int(errwrite)]
+
+            handle_list[:] = self._filter_handle_list(handle_list)
+
+            if handle_list:
+                if not close_fds:
+                    warnings.warn("startupinfo.lpAttributeList['handle_list'] "
+                                  "overriding close_fds", RuntimeWarning)
+
+                # When using the handle_list we always request to inherit
+                # handles but the only handles that will be inherited are
+                # the ones in the handle_list
+                close_fds = False
+
+        if shell:
+            startupinfo.dwFlags |= _winapi.STARTF_USESHOWWINDOW
+            startupinfo.wShowWindow = _winapi.SW_HIDE
+            if not executable:
+                # gh-101283: without a fully-qualified path, before Windows
+                # checks the system directories, it first looks in the
+                # application directory, and also the current directory if
+                # NeedCurrentDirectoryForExePathW(ExeName) is true, so try
+                # to avoid executing unqualified "cmd.exe".
+                comspec = os.environ.get('ComSpec')
+                if not comspec:
+                    system_root = os.environ.get('SystemRoot', '')
+                    comspec = os.path.join(system_root, 'System32', 'cmd.exe')
+                    if not os.path.isabs(comspec):
+                        raise FileNotFoundError('shell not found: neither %ComSpec% nor %SystemRoot% is set')
+                if os.path.isabs(comspec):
+                    executable = comspec
+            else:
+                comspec = executable
+
+            args = '{} /c "{}"'.format (comspec, args)
+
+        if cwd is not None:
+            cwd = os.fsdecode(cwd)
+
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+
+        # Start the process
+        try:
+>           hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                                     # no special security
+                                     None, None,
+                                     int(not close_fds),
+                                     creationflags,
+                                     env,
+                                     cwd,
+                                     startupinfo)
+E                                    PermissionError: [WinError 5] Access is denied
+
+..\..\.tools\python\cpython-3.11.18-windows-x86_64-none\Lib\subprocess.py:1538: PermissionError
+=========================== short test summary info ===========================
+FAILED tests/test_stream.py::test_invalid_prediction_is_fatal_and_cli_exit_is_nonzero
+FAILED tests/test_train.py::test_delivered_artifact_scores_unseen_accounts_in_separate_process
+2 failed, 79 passed in 22.95s
+make: *** [Makefile:45: test] Error 1

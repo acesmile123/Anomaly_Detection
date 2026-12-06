@@ -1,0 +1,45 @@
+{
+  "commands": [
+    {
+      "command": "python --version",
+      "exit_code": 0
+    },
+    {
+      "command": "make --version",
+      "exit_code": 0
+    },
+    {
+      "command": "make setup PYTHON=python",
+      "exit_code": 0
+    },
+    {
+      "command": "make check",
+      "exit_code": 0
+    },
+    {
+      "command": "make run",
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "backpressure_waits": 3,
+    "complete": true,
+    "elapsed_seconds": 44.51500000001397,
+    "event": "stream_summary",
+    "failed": 0,
+    "failed_index_range": null,
+    "fallback_scored": 500,
+    "fatal_errors": [],
+    "quarantined": 0,
+    "queue_high_water": 256,
+    "queue_size": 256,
+    "rate": 0,
+    "received": 4430,
+    "recovery_events": 516,
+    "scored": 4430,
+    "unread_input": "none"
+  },
+  "source_order_and_scores_verified": true,
+  "artifact_unchanged": true,
+  "clone_tested": false
+}
